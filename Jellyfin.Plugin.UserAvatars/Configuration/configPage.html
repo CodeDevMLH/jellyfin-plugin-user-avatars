@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>User Avatars Configuration</title>
+</head>
+
+<body>
+    <div id="UserAvatarsConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage"
+        data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <!-- Header -->
+                <div class="sectionTitleContainer"
+                    style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1em; margin-bottom: 1.5em; margin-top: 1em;">
+                    <div style="display: flex; align-items: center; gap: 1em;">
+                        <img src="../UserAvatars/Resources/assets/logo.png"
+                            style="height: 50px; vertical-align: middle; flex-shrink: 0;" draggable="false" />
+                        <div>
+                            <h2 class="sectionTitle">User Avatars</h2>
+                            <div style="color: #aaa; font-size: 0.85em; margin-top: 2px;">User Avatars Library
+                                Management</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap;">
+                        <a is="emby-linkbutton" class="raised raised-mini emby-button"
+                            style="margin: 0; padding: 0.6em 1em; border-radius: 6px;" target="_blank"
+                            href="https://github.com/CodeDevMLH/jellyfin-plugin-user-avatars">
+                            <i class="md-icon button-icon button-icon-left secondaryText"></i>
+                            <span>${Help}</span>
+                        </a>
+                    </div>
+                </div>
+                <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.08); margin: 1.5em 0;">
+
+                <!-- Tab Navigation Pills -->
+                <div class="tabs-container">
+                    <button type="button" class="jellyfin-tab-button active"
+                        onclick="showUserAvatarTab('tab-general', this)">
+                        <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                        </svg>
+                        <span>General Settings</span>
+                    </button>
+                    <button type="button" class="jellyfin-tab-button"
+                        onclick="showUserAvatarTab('tab-management', this)">
+                        <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" />
+                        </svg>
+                        <span>Avatar Management &amp; Upload</span>
+                    </button>
+                    <button type="button" class="jellyfin-tab-button" onclick="showUserAvatarTab('tab-packs', this)">
+                        <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" />
+                        </svg>
+                        <span>Online Avatar Packs</span>
+                    </button>
+                </div>
+
+                <form id="userAvatarsConfigForm">
+
+                    <!-- TAB 1: GENERAL SETTINGS (Full-width card layout like Seasonals) -->
+                    <div id="tab-general" class="tab-content" style="display: block;">
+                        <div class="cards-grid">
+                            <div class="config-card">
+                                <div class="config-card-title">
+                                    <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 -960 960 960">
+                                        <path
+                                            d="m482-200 114-113-114-113-42 42 43 43q-28 1-54.5-9T381-381q-20-20-30.5-46T340-479q0-17 4.5-34t12.5-33l-44-44q-17 25-25 53t-8 57q0 38 15 75t44 66q29 29 65 43.5t74 15.5l-38 38 42 42Zm165-170q17-25 25-53t8-57q0-38-14.5-75.5T622-622q-29-29-65.5-43T482-679l38-39-42-42-114 113 114 113 42-42-44-44q27 0 55 10.5t48 30.5q20 20 30.5 46t10.5 52q0 17-4.5 34T603-414l44 44ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" />
+                                    </svg>
+                                    <span>Main Plugin Settings</span>
+                                </div>
+
+                                <div class="highlight-setting-card">
+                                    <div class="checkboxContainer checkboxContainer-withDescription">
+                                        <label>
+                                            <input is="emby-checkbox" type="checkbox" id="IsEnabled" name="IsEnabled" />
+                                            <span class="highlight-setting-label">Enable User Avatars Plugin</span>
+                                        </label>
+                                        <div class="fieldDescription">Enable or disable avatar selection, real-time
+                                            search, and upload dialog for all users across Jellyfin Web.</div>
+                                    </div>
+                                </div>
+
+                                <div class="grid-2">
+                                    <div class="checkboxContainer checkboxContainer-withDescription">
+                                        <label>
+                                            <input is="emby-checkbox" type="checkbox" id="EnableAutoAssign"
+                                                name="EnableAutoAssign" />
+                                            <span>Auto-Assign Random Avatar to New Users</span>
+                                        </label>
+                                        <div class="fieldDescription">Automatically assign a random avatar from the pool
+                                            when a new user without a profile image is detected.</div>
+                                    </div>
+                                    <div class="checkboxContainer checkboxContainer-withDescription">
+                                        <label>
+                                            <input is="emby-checkbox" type="checkbox" id="AllowUserUploads"
+                                                name="AllowUserUploads" />
+                                            <span>Allow Regular Users to Upload Avatars</span>
+                                        </label>
+                                        <div class="fieldDescription">Allow users without administrator rights to upload
+                                            custom profile pictures directly from the avatar dialog.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: AVATAR MANAGEMENT & UPLOAD -->
+                    <div id="tab-management" class="tab-content" style="display: none;">
+                        <div class="cards-grid">
+                            <!-- Upload Card -->
+                            <div class="config-card">
+                                <div class="config-card-title">
+                                    <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z" />
+                                    </svg>
+                                    <span>Upload Avatars &amp; Archives</span>
+                                </div>
+
+                                <div class="inputContainer" style="margin-top: 0.5em; margin-bottom: 1.2em;">
+                                    <label class="inputLabel" for="uploadCategoryInput">Default Category
+                                        (Optional)</label>
+                                    <input is="emby-input" type="text" id="uploadCategoryInput"
+                                        placeholder="e.g. Movies, Anime, Gaming (or leave empty for root/zip folders)" />
+                                    <div class="fieldDescription">When uploading a <b>ZIP file</b>, folders inside the
+                                        archive are automatically converted into categories!</div>
+                                </div>
+
+                                <input type="file" id="adminFileInput" multiple
+                                    accept="image/jpeg,image/png,image/webp,image/gif,.zip" style="display: none;" />
+                                <div class="seasonal-dropzone" id="adminDropzone"
+                                    style="padding: 2.5em 1.5em; text-align: center; cursor: pointer;">
+                                    <svg style="width: 48px; height: 48px; fill: #00a4dc; margin-bottom: 0.5em;"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                            d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z" />
+                                    </svg>
+                                    <h3 style="margin: 0 0 0.5em; color: #ffffff;">Drag &amp; drop images or ZIP file
+                                        here, or click to browse</h3>
+                                    <p style="margin: 0; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                                        Supported: JPG, PNG, WebP, GIF, and ZIP archives with automatic folder
+                                        categorization
+                                    </p>
+                                </div>
+
+                                <div id="uploadStatusMessage" style="margin-top: 1em; display: none; font-weight: 500;">
+                                </div>
+                            </div>
+
+                            <!-- Installed Avatars Gallery Card -->
+                            <div class="config-card">
+                                <div class="management-header-row"
+                                    style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8em; margin-bottom: 0.4em;">
+                                    <div class="management-header-title">
+                                        <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                                            <path
+                                                d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z" />
+                                        </svg>
+                                        <span>Installed Avatars</span>
+                                        <span id="avatarsCountBadge"
+                                            style="font-size: 0.9rem; color: #888888; font-weight: normal; margin-left: 0.5em;">(0)</span>
+                                    </div>
+                                    <div class="management-toolbar">
+                                        <div class="management-toolbar-buttons">
+                                            <button type="button" is="emby-button" id="btnDeduplicateAvatars"
+                                                class="raised emby-button"
+                                                style="background: rgba(0, 164, 220, 0.15); color: #00a4dc; border: 1px solid rgba(0, 164, 220, 0.35); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box;"
+                                                title="Search and remove duplicate avatars">
+                                                <svg style="width: 15px; height: 15px; fill: currentColor; margin-right: 5px;"
+                                                    viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3v10zM10 4L9 3H4L3 4H1v2h11V4z" />
+                                                </svg>
+                                                <span>Clean Duplicates</span>
+                                            </button>
+                                            <div id="categoryActionsGroup"
+                                                style="display: none; gap: 0.6em; align-items: center;">
+                                                <button type="button" is="emby-button" id="btnRenameCategory"
+                                                    class="raised emby-button btn-category-action"
+                                                    style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.18); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px;"
+                                                    title="Rename the currently selected category">
+                                                    <svg style="width: 13px; height: 13px; fill: currentColor;"
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                                                    </svg>
+                                                    <span>Rename Category</span>
+                                                </button>
+                                                <button type="button" is="emby-button" id="btnDeleteCategory"
+                                                    class="raised emby-button btn-category-action"
+                                                    style="background: rgba(244, 67, 54, 0.15); color: #f44336; border: 1px solid rgba(244, 67, 54, 0.3); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px;"
+                                                    title="Delete the currently selected category and all its avatars">
+                                                    <svg style="width: 13px; height: 13px; fill: currentColor;"
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                                                    </svg>
+                                                    <span>Delete Category</span>
+                                                </button>
+                                            </div>
+                                            <button type="button" is="emby-button" id="btnEnrichNames"
+                                                class="raised emby-button"
+                                                style="background: rgba(0, 164, 220, 0.15); color: #00a4dc; border: 1px solid rgba(0, 164, 220, 0.35); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box;"
+                                                title="Automatically resolve friendly character and show names">
+                                                <svg style="width: 14px; height: 14px; fill: currentColor; margin-right: 4px;"
+                                                    viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M7.5 5.6L10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29c-.39-.39-1.02-.39-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41l-2.33-2.35zm-1.03 5.49l-2.12-2.12 2.44-2.44 2.12 2.12-2.44 2.44z" />
+                                                </svg>
+                                                <span>Auto-Name</span>
+                                            </button>
+                                            <button type="button" is="emby-button" id="btnSelectAllAvatars"
+                                                class="raised emby-button"
+                                                style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box;">
+                                                <span>Select All</span>
+                                            </button>
+                                            <button type="button" is="emby-button" id="refreshAvatarsBtn"
+                                                class="raised emby-button"
+                                                style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12); margin: 0; border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box;">
+                                                <span>Refresh</span>
+                                            </button>
+                                        </div>
+                                        <div class="management-toolbar-search">
+                                            <input is="emby-input" type="text" id="adminSearchInput"
+                                                placeholder="Filter avatars..."
+                                                style="margin: 0 !important; min-width: 200px; height: 34px !important; min-height: 34px !important; max-height: 34px !important; line-height: 32px !important; border-radius: 20px !important; padding: 0 14px !important; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box !important; vertical-align: middle !important;" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Category Filter Pills -->
+                                <div
+                                    style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8em; margin-bottom: 1.2em;">
+                                    <div id="adminCategoryPills" class="category-pills-bar"
+                                        style="display: flex; gap: 0.5em; flex-wrap: wrap;"></div>
+                                </div>
+
+                                <!-- Batch Action Bar (Appears when items are selected) -->
+                                <div id="adminBatchActionBar"
+                                    style="display: none; background: rgba(0, 164, 220, 0.12); border: 1px solid rgba(0, 164, 220, 0.35); border-radius: 12px; padding: 0.8em 1.2em; margin-bottom: 1.2em; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8em;">
+                                    <label id="batchDeselectToggleLabel"
+                                        style="font-weight: 600; color: #ffffff; display: inline-flex; align-items: center; gap: 0.6em; cursor: pointer; user-select: none;"
+                                        title="Click to deselect all avatars">
+                                        <input type="checkbox" id="batchSelectAllCheckbox" checked
+                                            style="width: 18px; height: 18px; cursor: pointer; accent-color: #00a4dc; margin: 0;" />
+                                        <span id="selectedAvatarsCountText">0 selected</span>
+                                    </label>
+                                    <div style="display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap;">
+                                        <button type="button" is="emby-button" id="btnBatchChangeCategory"
+                                            class="raised emby-button"
+                                            style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin: 0;">
+                                            <svg style="width: 13px; height: 13px; fill: currentColor;"
+                                                viewBox="0 0 24 24">
+                                                <path
+                                                    d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+                                            </svg>
+                                            <span>Move to Category...</span>
+                                        </button>
+                                        <button type="button" is="emby-button" id="btnBatchDeleteSelected"
+                                            class="raised emby-button"
+                                            style="background: #f44336; color: #ffffff; border: none; border-radius: 20px; padding: 0 1.2em; height: 34px; box-sizing: border-box; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin: 0;">
+                                            <svg style="width: 13px; height: 13px; fill: currentColor;"
+                                                viewBox="0 0 24 24">
+                                                <path
+                                                    d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                                            </svg>
+                                            <span>Delete Selected</span>
+                                        </button>
+                                        <button type="button" is="emby-button" id="btnBatchDeselectAll"
+                                            class="raised emby-button"
+                                            style="background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 0 1.1em; height: 34px; box-sizing: border-box; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin: 0;">
+                                            <svg style="width: 13px; height: 13px; fill: currentColor;"
+                                                viewBox="0 0 24 24">
+                                                <path
+                                                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                            </svg>
+                                            <span>Cancel Selection</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="adminAvatarsGrid" class="avatars-admin-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Avatar Modal Overlay -->
+                    <div id="adminEditModalBackdrop"
+                        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 99999; align-items: center; justify-content: center; padding: 1em;">
+                        <div
+                            style="background: #1c1c1c; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; max-width: 440px; width: 100%; padding: 1.8em; box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2em;">
+                                <h3 style="margin: 0; color: #ffffff; font-size: 1.2rem;">Edit Avatar</h3>
+                                <button type="button" id="btnAdminEditClose"
+                                    style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem; line-height: 1;">&times;</button>
+                            </div>
+                            <div style="display: flex; gap: 1.2em; align-items: center; margin-bottom: 1.2em;">
+                                <img id="adminEditPreviewImg" src=""
+                                    style="width: 72px; height: 72px; border-radius: 8px; object-fit: cover; border: 2px solid rgba(255,255,255,0.1);"
+                                    alt="Preview" />
+                                <div style="flex: 1;">
+                                    <label
+                                        style="display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 0.3em;">Avatar
+                                        Name</label>
+                                    <input is="emby-input" type="text" id="adminEditNameInput"
+                                        style="width: 100%; box-sizing: border-box;" />
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1.5em;">
+                                <label
+                                    style="display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 0.3em;">Category</label>
+                                <input is="emby-input" type="text" id="adminEditCategoryInput"
+                                    placeholder="e.g. Disney Plus, Netflix, Gaming..."
+                                    style="width: 100%; box-sizing: border-box;" />
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 0.8em;">
+                                <button type="button" id="btnAdminEditCancel" class="raised emby-button"
+                                    style="background: rgba(255,255,255,0.08); color: #ffffff; border-radius: 20px; padding: 0.5em 1.2em;">Cancel</button>
+                                <button type="button" id="btnAdminEditSave" class="raised emby-button"
+                                    style="background: #00a4dc; color: #ffffff; font-weight: 600; border-radius: 20px; padding: 0.5em 1.2em;">Save
+                                    Changes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: ONLINE AVATAR PACKS -->
+                    <div id="tab-packs" class="tab-content" style="display: none;">
+                        <div class="cards-grid">
+                            <div class="config-card">
+                                <div class="config-card-title">
+                                    <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" />
+                                    </svg>
+                                    <span>Curated Community Avatar Packs</span>
+                                </div>
+                                <p style="margin-top: 0; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                                    Download and install community avatar packs with a single click. Avatars are
+                                    automatically categorized by pack name.
+                                </p>
+
+                                <div
+                                    style="background: rgba(0, 164, 220, 0.08); border: 1px solid rgba(0, 164, 220, 0.25); border-radius: 8px; padding: 0.85em 1.2em; margin-bottom: 1.5em; font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); display: flex; align-items: center; gap: 0.8em;">
+                                    <svg style="width: 20px; height: 20px; fill: #00a4dc; flex-shrink: 0;"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                                    </svg>
+                                    <span>Already installed packs are marked as <b>Already Installed</b> and
+                                        cannot be clicked again. If you wish to remove an entire pack, simply delete its
+                                        category in the <i>Avatar Management &amp; Upload</i> tab - the pack will then
+                                        become available for installation again here.</span>
+                                </div>
+
+                                <div id="packsLoadingIndicator"
+                                    style="text-align: center; padding: 2.5em; color: #00a4dc; font-weight: 500;">
+                                    <div style="font-size: 1.1rem; margin-bottom: 0.5em;">Loading available avatar
+                                        packs...</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">Connecting to
+                                        repository...</div>
+                                </div>
+
+                                <div id="onlinePacksGrid" class="packs-cards-grid" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="height: 100px;"></div> <!-- Spacer so that settings aren't covered by sticky footer -->
+
+                    <!-- STICKY FIXED FOOTER (1:1 MediaBar Enhanced Design) -->
+                    <div class="form-actions-sticky">
+                        <div class="sticky-footer-content">
+                            <div class="refresh-notice-icon">
+                                <span>Note: Page refresh (F5 / Ctrl+R) required after saving.</span>
+                                <i class="material-icons">info</i>
+                            </div>
+                            <div class="sticky-buttons">
+                                <button is="emby-button" type="button" class="raised button-cancel block btnCancel"
+                                    onclick="history.back();">
+                                    <span>${ButtonCancel}</span>
+                                </button>
+                                <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                                    <span>${Save}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <script>
+            var UserAvatarsConfigurationPage = {
+                pluginId: 'e4f5a32b-98c7-4d1a-b674-852109e43dfa',
+                adminAvatars: [],
+                onlinePacks: [],
+
+                getAuthHeader: function () {
+                    return 'MediaBrowser Client="' + ApiClient.appName() + '", Device="' + ApiClient.deviceName() + '", DeviceId="' + ApiClient.deviceId() + '", Version="' + ApiClient.appVersion() + '", Token="' + ApiClient.accessToken() + '"';
+                },
+
+                loadConfiguration: function (page) {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(UserAvatarsConfigurationPage.pluginId).then(function (config) {
+                        page.querySelector('#IsEnabled').checked = config.IsEnabled !== false;
+                        page.querySelector('#EnableAutoAssign').checked = config.EnableAutoAssign === true;
+                        page.querySelector('#AllowUserUploads').checked = config.AllowUserUploads !== false;
+                        Dashboard.hideLoadingMsg();
+                    }).catch(function (err) {
+                        console.error('Failed to load plugin config:', err);
+                        Dashboard.hideLoadingMsg();
+                    });
+                },
+
+                saveConfiguration: function (page) {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(UserAvatarsConfigurationPage.pluginId).then(function (config) {
+                        config.IsEnabled = page.querySelector('#IsEnabled').checked;
+                        config.EnableAutoAssign = page.querySelector('#EnableAutoAssign').checked;
+                        config.AllowUserUploads = page.querySelector('#AllowUserUploads').checked;
+
+                        ApiClient.updatePluginConfiguration(UserAvatarsConfigurationPage.pluginId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        }).catch(function (err) {
+                            console.error('Error updating plugin configuration:', err);
+                            Dashboard.alert('Failed to save settings: ' + err);
+                            Dashboard.hideLoadingMsg();
+                        });
+                    }).catch(function (err) {
+                        console.error('Error fetching config before update:', err);
+                        Dashboard.hideLoadingMsg();
+                        Dashboard.alert('Failed to save settings: ' + err);
+                    });
+                },
+
+                loadAdminAvatars: function (page) {
+                    var grid = page.querySelector('#adminAvatarsGrid');
+                    if (!grid) return;
+                    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2em; color: #888888;">Loading avatars...</div>';
+
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars'), {
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            if (!r.ok) throw new Error('HTTP ' + r.status);
+                            return r.json();
+                        })
+                        .then(function (data) {
+                            UserAvatarsConfigurationPage.adminAvatars = data || [];
+                            UserAvatarsConfigurationPage.renderAdminGrid(page);
+                        })
+                        .catch(function (err) {
+                            console.error('Error loading avatars:', err);
+                            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #f44336; padding: 2em;">Error loading avatars: ' + err.message + '</div>';
+                        });
+                },
+
+                selectedCategory: 'all',
+                selectedAvatarIds: new Set(),
+                editingAvatarId: null,
+
+                loadAdminAvatars: function (page) {
+                    var grid = page.querySelector('#adminAvatarsGrid');
+                    if (!grid) return;
+                    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2em; color: #888888;">Loading avatars...</div>';
+
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars'), {
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            if (!r.ok) throw new Error('HTTP ' + r.status);
+                            return r.json();
+                        })
+                        .then(function (data) {
+                            UserAvatarsConfigurationPage.adminAvatars = data || [];
+                            UserAvatarsConfigurationPage.selectedAvatarIds.clear();
+                            UserAvatarsConfigurationPage.renderCategoryPills(page);
+                            UserAvatarsConfigurationPage.renderAdminGrid(page);
+                            UserAvatarsConfigurationPage.updateBatchActionBar(page);
+                        })
+                        .catch(function (err) {
+                            console.error('Error loading avatars:', err);
+                            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #f44336; padding: 2em;">Error loading avatars: ' + err.message + '</div>';
+                        });
+                },
+
+                renderCategoryPills: function (page) {
+                    var container = page.querySelector('#adminCategoryPills');
+                    var actionsGroup = page.querySelector('#categoryActionsGroup');
+                    if (!container) return;
+
+                    var avatars = UserAvatarsConfigurationPage.adminAvatars || [];
+                    var catCounts = {};
+                    avatars.forEach(function (a) {
+                        var c = (a.Category || '').trim() || 'Uncategorized';
+                        catCounts[c] = (catCounts[c] || 0) + 1;
+                    });
+
+                    var categories = Object.keys(catCounts).sort();
+                    var allSelected = UserAvatarsConfigurationPage.selectedCategory === 'all';
+
+                    var html = '<button type="button" class="category-pill-btn' + (allSelected ? ' active' : '') + '" onclick="UserAvatarsConfigurationPage.selectCategory(\'all\')">' +
+                        '<span>All</span> <span class="pill-count">(' + avatars.length + ')</span>' +
+                        '</button>';
+
+                    categories.forEach(function (c) {
+                        var isSel = UserAvatarsConfigurationPage.selectedCategory.toLowerCase() === c.toLowerCase();
+                        html += '<button type="button" class="category-pill-btn' + (isSel ? ' active' : '') + '" onclick="UserAvatarsConfigurationPage.selectCategory(\'' + c.replace(/'/g, "\\'") + '\')">' +
+                            '<span>' + c + '</span> <span class="pill-count">(' + catCounts[c] + ')</span>' +
+                            '</button>';
+                    });
+
+                    container.innerHTML = html;
+
+                    if (actionsGroup) {
+                        actionsGroup.style.display = (allSelected || UserAvatarsConfigurationPage.selectedCategory === 'Uncategorized') ? 'none' : 'inline-flex';
+                    }
+                },
+
+                selectCategory: function (cat) {
+                    UserAvatarsConfigurationPage.selectedCategory = cat;
+                    var page = document.querySelector('#UserAvatarsConfigurationPage') || document;
+                    UserAvatarsConfigurationPage.renderCategoryPills(page);
+                    UserAvatarsConfigurationPage.renderAdminGrid(page);
+                },
+
+                renderAdminGrid: function (page) {
+                    var grid = page.querySelector('#adminAvatarsGrid');
+                    var badge = page.querySelector('#avatarsCountBadge');
+                    var searchInput = page.querySelector('#adminSearchInput');
+                    if (!grid) return;
+
+                    var filterText = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                    var list = UserAvatarsConfigurationPage.adminAvatars || [];
+                    var selectedCat = UserAvatarsConfigurationPage.selectedCategory;
+
+                    var filtered = list.filter(function (a) {
+                        var cat = (a.Category || '').trim() || 'Uncategorized';
+                        if (selectedCat !== 'all' && cat.toLowerCase() !== selectedCat.toLowerCase()) {
+                            return false;
+                        }
+                        if (!filterText) return true;
+                        var nameMatch = a.Name && a.Name.toLowerCase().indexOf(filterText) !== -1;
+                        var catMatch = a.Category && a.Category.toLowerCase().indexOf(filterText) !== -1;
+                        return nameMatch || catMatch;
+                    });
+
+                    if (badge) {
+                        badge.textContent = '(' + filtered.length + ' of ' + list.length + ')';
+                    }
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2em; color: #888888;">No avatars found.</div>';
+                        return;
+                    }
+
+                    grid.innerHTML = filtered.map(function (a) {
+                        var imgUrl = ApiClient.getUrl(a.Url || ('/UserAvatars/Image/' + a.Id));
+                        var category = a.Category || 'Uncategorized';
+                        var isChecked = UserAvatarsConfigurationPage.selectedAvatarIds.has(a.Id);
+                        var safeName = (a.Name || '').replace(/'/g, "\\'");
+                        var safeCat = (category).replace(/'/g, "\\'");
+
+                        return '<div class="avatar-card-item' + (isChecked ? ' selected' : '') + '">' +
+                            '    <input type="checkbox" class="avatar-card-checkbox" data-id="' + a.Id + '" ' + (isChecked ? 'checked' : '') + ' onchange="UserAvatarsConfigurationPage.toggleAvatarSelection(\'' + a.Id + '\')" />' +
+                            '    <img src="' + imgUrl + '" class="avatar-thumb-img" alt="' + (a.Name || 'Avatar') + '" loading="lazy" />' +
+                            '    <span class="avatar-card-name" title="' + (a.Name || '') + '">' + (a.Name || 'Avatar') + '</span>' +
+                            '    <span class="avatar-card-cat" title="' + category + '">' + category + '</span>' +
+                            '    <div class="avatar-card-actions">' +
+                            '        <button type="button" class="btn-avatar-edit" onclick="UserAvatarsConfigurationPage.openEditModal(\'' + a.Id + '\', \'' + safeName + '\', \'' + safeCat + '\', \'' + imgUrl + '\')">' +
+                            '            <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>' +
+                            '            <span>Edit</span>' +
+                            '        </button>' +
+                            '        <button type="button" class="btn-avatar-delete" onclick="UserAvatarsConfigurationPage.deleteAvatar(\'' + a.Id + '\', \'' + safeName + '\')">' +
+                            '            <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>' +
+                            '            <span>Delete</span>' +
+                            '        </button>' +
+                            '    </div>' +
+                            '</div>';
+                    }).join('');
+                },
+
+                toggleAvatarSelection: function (id) {
+                    if (UserAvatarsConfigurationPage.selectedAvatarIds.has(id)) {
+                        UserAvatarsConfigurationPage.selectedAvatarIds.delete(id);
+                    } else {
+                        UserAvatarsConfigurationPage.selectedAvatarIds.add(id);
+                    }
+                    var page = document.querySelector('#UserAvatarsConfigurationPage') || document;
+                    UserAvatarsConfigurationPage.updateBatchActionBar(page);
+                    UserAvatarsConfigurationPage.renderAdminGrid(page);
+                },
+
+                selectAllAvatars: function (page) {
+                    var list = UserAvatarsConfigurationPage.adminAvatars || [];
+                    var selectedCat = UserAvatarsConfigurationPage.selectedCategory;
+                    list.forEach(function (a) {
+                        var cat = (a.Category || '').trim() || 'Uncategorized';
+                        if (selectedCat === 'all' || cat.toLowerCase() === selectedCat.toLowerCase()) {
+                            UserAvatarsConfigurationPage.selectedAvatarIds.add(a.Id);
+                        }
+                    });
+                    UserAvatarsConfigurationPage.updateBatchActionBar(page);
+                    UserAvatarsConfigurationPage.renderAdminGrid(page);
+                },
+
+                deselectAllAvatars: function (page) {
+                    UserAvatarsConfigurationPage.selectedAvatarIds.clear();
+                    UserAvatarsConfigurationPage.updateBatchActionBar(page);
+                    UserAvatarsConfigurationPage.renderAdminGrid(page);
+                },
+
+                updateBatchActionBar: function (page) {
+                    var bar = page.querySelector('#adminBatchActionBar');
+                    var countText = page.querySelector('#selectedAvatarsCountText');
+                    var chk = page.querySelector('#batchSelectAllCheckbox');
+                    var count = UserAvatarsConfigurationPage.selectedAvatarIds.size;
+                    if (!bar) return;
+
+                    if (count > 0) {
+                        bar.style.display = 'flex';
+                        if (countText) countText.textContent = count + ' avatar(s) selected';
+                        if (chk) chk.checked = true;
+                    } else {
+                        bar.style.display = 'none';
+                        if (chk) chk.checked = false;
+                    }
+                },
+
+                batchDeleteSelected: function (page) {
+                    var ids = Array.from(UserAvatarsConfigurationPage.selectedAvatarIds);
+                    if (ids.length === 0) return;
+                    if (!confirm('Are you sure you want to delete ' + ids.length + ' selected avatar(s)? This cannot be undone.')) return;
+
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars/BatchDelete'), {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': UserAvatarsConfigurationPage.getAuthHeader()
+                        },
+                        body: JSON.stringify({ AvatarIds: ids })
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    Dashboard.alert('Successfully deleted ' + (res.count || ids.length) + ' avatar(s)!');
+                                    UserAvatarsConfigurationPage.selectedAvatarIds.clear();
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to delete avatars: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error during batch delete: ' + err.message);
+                        });
+                },
+
+                batchChangeCategory: function (page) {
+                    var ids = Array.from(UserAvatarsConfigurationPage.selectedAvatarIds);
+                    if (ids.length === 0) return;
+
+                    var newCat = prompt('Enter new category name for ' + ids.length + ' avatar(s):');
+                    if (newCat === null) return;
+                    newCat = newCat.trim();
+
+                    Dashboard.showLoadingMsg();
+                    var promises = ids.map(function (id) {
+                        return fetch(ApiClient.getUrl('/UserAvatars/Avatars/' + encodeURIComponent(id)), {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': UserAvatarsConfigurationPage.getAuthHeader()
+                            },
+                            body: JSON.stringify({ Category: newCat })
+                        });
+                    });
+
+                    Promise.all(promises)
+                        .then(function () {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Updated category for ' + ids.length + ' avatar(s)!');
+                            UserAvatarsConfigurationPage.selectedAvatarIds.clear();
+                            UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error updating categories: ' + err.message);
+                        });
+                },
+
+                enrichAvatarNames: function (page) {
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars/EnrichNames'), {
+                        method: 'POST',
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    var count = res.count || 0;
+                                    if (count > 0) {
+                                        Dashboard.alert('Auto-Name complete: ' + count + ' avatar(s) updated with friendly character & show titles!');
+                                    } else {
+                                        Dashboard.alert('All avatar names are already up-to-date!');
+                                    }
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to auto-name avatars: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error during auto-naming: ' + err.message);
+                        });
+                },
+
+                deduplicateAvatars: function (page) {
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars/Deduplicate'), {
+                        method: 'POST',
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    var count = res.count || 0;
+                                    if (count > 0) {
+                                        Dashboard.alert('Cleaned up ' + count + ' duplicate avatar(s)!');
+                                    } else {
+                                        Dashboard.alert('No duplicates found. Your avatar library is clean!');
+                                    }
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to clean duplicates: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error during deduplication: ' + err.message);
+                        });
+                },
+
+                deleteCategory: function (catName) {
+                    if (!catName || catName === 'all') return;
+                    if (!confirm('Are you sure you want to delete the entire category "' + catName + '" and all avatars inside it?')) return;
+
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Categories/' + encodeURIComponent(catName)), {
+                        method: 'DELETE',
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    Dashboard.alert('Deleted category "' + catName + '" (' + (res.count || 0) + ' avatars removed)!');
+                                    UserAvatarsConfigurationPage.selectedCategory = 'all';
+                                    var page = document.querySelector('#UserAvatarsConfigurationPage') || document;
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to delete category: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error deleting category: ' + err.message);
+                        });
+                },
+
+                renameCategory: function (oldName) {
+                    if (!oldName || oldName === 'all') return;
+                    var newName = prompt('Enter new name for category "' + oldName + '":', oldName);
+                    if (!newName || newName.trim() === '' || newName.trim() === oldName) return;
+                    newName = newName.trim();
+
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Categories/Rename'), {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': UserAvatarsConfigurationPage.getAuthHeader()
+                        },
+                        body: JSON.stringify({ OldCategory: oldName, NewCategory: newName })
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    Dashboard.alert('Renamed category to "' + newName + '" (' + (res.count || 0) + ' avatars updated)!');
+                                    UserAvatarsConfigurationPage.selectedCategory = newName;
+                                    var page = document.querySelector('#UserAvatarsConfigurationPage') || document;
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to rename category: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error renaming category: ' + err.message);
+                        });
+                },
+
+                openEditModal: function (id, name, cat, imgUrl) {
+                    UserAvatarsConfigurationPage.editingAvatarId = id;
+                    var modal = document.querySelector('#adminEditModalBackdrop');
+                    var nameInput = document.querySelector('#adminEditNameInput');
+                    var catInput = document.querySelector('#adminEditCategoryInput');
+                    var preview = document.querySelector('#adminEditPreviewImg');
+
+                    if (nameInput) nameInput.value = name || '';
+                    if (catInput) catInput.value = (cat === 'Uncategorized' ? '' : cat) || '';
+                    if (preview) preview.src = imgUrl || '';
+                    if (modal) modal.style.display = 'flex';
+                },
+
+                closeEditModal: function () {
+                    UserAvatarsConfigurationPage.editingAvatarId = null;
+                    var modal = document.querySelector('#adminEditModalBackdrop');
+                    if (modal) modal.style.display = 'none';
+                },
+
+                saveEditModal: function (page) {
+                    var id = UserAvatarsConfigurationPage.editingAvatarId;
+                    if (!id) return;
+
+                    var nameInput = document.querySelector('#adminEditNameInput');
+                    var catInput = document.querySelector('#adminEditCategoryInput');
+                    var newName = nameInput ? nameInput.value.trim() : '';
+                    var newCat = catInput ? catInput.value.trim() : '';
+
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars/' + encodeURIComponent(id)), {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': UserAvatarsConfigurationPage.getAuthHeader()
+                        },
+                        body: JSON.stringify({ Name: newName, Category: newCat })
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                UserAvatarsConfigurationPage.closeEditModal();
+                                Dashboard.alert('Avatar metadata updated successfully!');
+                                UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                            } else {
+                                Dashboard.alert('Failed to update avatar: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error updating avatar: ' + err.message);
+                        });
+                },
+
+                deleteAvatar: function (id, name) {
+                    if (!confirm('Are you sure you want to delete avatar "' + name + '"?')) return;
+                    Dashboard.showLoadingMsg();
+
+                    fetch(ApiClient.getUrl('/UserAvatars/Avatars/' + encodeURIComponent(id)), {
+                        method: 'DELETE',
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                var page = document.querySelector('#UserAvatarsConfigurationPage');
+                                UserAvatarsConfigurationPage.adminAvatars = UserAvatarsConfigurationPage.adminAvatars.filter(function (a) { return a.Id !== id; });
+                                UserAvatarsConfigurationPage.renderCategoryPills(page);
+                                UserAvatarsConfigurationPage.renderAdminGrid(page);
+                            } else {
+                                Dashboard.alert('Failed to delete avatar: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error deleting avatar: ' + err.message);
+                        });
+                },
+
+                loadOnlinePacks: function (page) {
+                    var loading = page.querySelector('#packsLoadingIndicator');
+                    var grid = page.querySelector('#onlinePacksGrid');
+                    if (!loading || !grid) return;
+
+                    loading.style.display = 'block';
+                    grid.style.display = 'none';
+
+                    fetch(ApiClient.getUrl('/UserAvatars/Packs'), {
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() }
+                    })
+                        .then(function (r) {
+                            if (!r.ok) throw new Error('HTTP ' + r.status);
+                            return r.json();
+                        })
+                        .then(function (packs) {
+                            UserAvatarsConfigurationPage.onlinePacks = packs || [];
+                            loading.style.display = 'none';
+                            grid.style.display = 'grid';
+
+                            if (UserAvatarsConfigurationPage.onlinePacks.length === 0) {
+                                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2em; color: #888888;">No online packs available at the moment.</div>';
+                                return;
+                            }
+
+                            grid.innerHTML = UserAvatarsConfigurationPage.onlinePacks.map(function (pack) {
+                                var sizeMb = (pack.SizeBytes / (1024 * 1024)).toFixed(1);
+                                var actionHtml = pack.IsInstalled
+                                    ? '<button type="button" class="btn-pack-install btn-pack-installed" disabled style="background: rgba(255, 255, 255, 0.08) !important; color: #4caf50 !important; border: 1px solid rgba(76, 175, 80, 0.35) !important; cursor: default !important; pointer-events: none; opacity: 0.95; padding: 0.6em 1.2em; display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 500;"><svg style="width: 16px; height: 16px; fill: #4caf50;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span>Already Installed</span></button>'
+                                    : '<button type="button" class="btn-pack-install" onclick="UserAvatarsConfigurationPage.installPack(\'' + pack.Id + '\')"><svg style="width: 15px; height: 15px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg><span>Install Pack</span></button>';
+
+                                return '<div class="pack-item-card">' +
+                                    '    <div class="pack-item-info">' +
+                                    '        <h4 class="pack-item-title">' + (pack.Name || 'Pack') + '</h4>' +
+                                    '        <p class="pack-item-desc">' + (pack.Description || '') + '</p>' +
+                                    '        <div class="pack-item-meta">Size: ~' + sizeMb + ' MB</div>' +
+                                    '    </div>' +
+                                    '    <div class="pack-item-action">' + actionHtml + '</div>' +
+                                    '</div>';
+                            }).join('');
+                        })
+                        .catch(function (err) {
+                            console.error('Error loading online avatar packs:', err);
+                            loading.innerHTML = '<div style="color: #f44336;">Failed to load packs: ' + err.message + '</div>';
+                        });
+                },
+
+                installPack: function (packId) {
+                    Dashboard.showLoadingMsg();
+                    fetch(ApiClient.getUrl('/UserAvatars/Packs/Import'), {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': UserAvatarsConfigurationPage.getAuthHeader()
+                        },
+                        body: JSON.stringify({ PackIds: [packId] })
+                    })
+                        .then(function (r) {
+                            Dashboard.hideLoadingMsg();
+                            if (r.ok) {
+                                return r.json().then(function (res) {
+                                    Dashboard.alert('Successfully installed avatar pack (' + (res.count || 0) + ' avatars)!');
+                                    var page = document.querySelector('#UserAvatarsConfigurationPage');
+                                    UserAvatarsConfigurationPage.loadOnlinePacks(page);
+                                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                                });
+                            } else {
+                                Dashboard.alert('Failed to install pack: ' + r.statusText);
+                            }
+                        })
+                        .catch(function (err) {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('Error installing pack: ' + err.message);
+                        });
+                },
+
+                setupUploadDropzone: function (page) {
+                    var dropzone = page.querySelector('#adminDropzone');
+                    var fileInput = page.querySelector('#adminFileInput');
+                    var statusEl = page.querySelector('#uploadStatusMessage');
+                    if (!dropzone || !fileInput) return;
+
+                    dropzone.addEventListener('click', function () {
+                        fileInput.click();
+                    });
+
+                    ['dragenter', 'dragover'].forEach(function (evt) {
+                        dropzone.addEventListener(evt, function (e) {
+                            e.preventDefault();
+                            dropzone.classList.add('dragover');
+                        });
+                    });
+
+                    ['dragleave', 'drop'].forEach(function (evt) {
+                        dropzone.addEventListener(evt, function (e) {
+                            e.preventDefault();
+                            dropzone.classList.remove('dragover');
+                        });
+                    });
+
+                    dropzone.addEventListener('drop', function (e) {
+                        var dt = e.dataTransfer;
+                        if (dt && dt.files && dt.files.length > 0) {
+                            UserAvatarsConfigurationPage.processUpload(page, dt.files);
+                        }
+                    });
+
+                    fileInput.addEventListener('change', function () {
+                        if (this.files && this.files.length > 0) {
+                            UserAvatarsConfigurationPage.processUpload(page, this.files);
+                        }
+                    });
+                },
+
+                processUpload: function (page, files) {
+                    var statusEl = page.querySelector('#uploadStatusMessage');
+                    var catInput = page.querySelector('#uploadCategoryInput');
+                    var fileInput = page.querySelector('#adminFileInput');
+                    var category = catInput ? catInput.value.trim() : '';
+
+                    if (statusEl) {
+                        statusEl.style.display = 'block';
+                        statusEl.style.color = '#00a4dc';
+                        statusEl.textContent = 'Uploading ' + files.length + ' file(s)...';
+                    }
+
+                    var formData = new FormData();
+                    for (var i = 0; i < files.length; i++) {
+                        formData.append('files', files[i]);
+                    }
+
+                    var uploadUrl = category
+                        ? ApiClient.getUrl('/UserAvatars/Upload?category=' + encodeURIComponent(category))
+                        : ApiClient.getUrl('/UserAvatars/Upload');
+
+                    fetch(uploadUrl, {
+                        method: 'POST',
+                        headers: { 'Authorization': UserAvatarsConfigurationPage.getAuthHeader() },
+                        body: formData
+                    })
+                        .then(function (r) {
+                            if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.statusText); });
+                            return r.json();
+                        })
+                        .then(function (res) {
+                            if (statusEl) {
+                                statusEl.style.color = '#4caf50';
+                                statusEl.textContent = 'Success! Imported ' + (res.count || files.length) + ' avatar(s).';
+                            }
+                            if (fileInput) fileInput.value = '';
+                            UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                        })
+                        .catch(function (err) {
+                            if (statusEl) {
+                                statusEl.style.color = '#f44336';
+                                statusEl.textContent = 'Upload failed: ' + err.message;
+                            }
+                        });
+                }
+            };
+
+            function showUserAvatarTab(tabId, btn) {
+                window.showUserAvatarTab = showUserAvatarTab;
+                var page = document.querySelector('#UserAvatarsConfigurationPage') || document;
+                page.querySelectorAll('.tab-content').forEach(function (el) { el.style.display = 'none'; });
+                page.querySelectorAll('.jellyfin-tab-button').forEach(function (b) { b.classList.remove('active'); });
+
+                var tab = page.querySelector('#' + tabId);
+                if (tab) {
+                    tab.style.display = 'block';
+                }
+                if (btn) {
+                    btn.classList.add('active');
+                }
+
+                if (tabId === 'tab-management') {
+                    UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                } else if (tabId === 'tab-packs') {
+                    UserAvatarsConfigurationPage.loadOnlinePacks(page);
+                }
+            }
+
+            (function () {
+                var page = document.querySelector('#UserAvatarsConfigurationPage');
+                if (!page) return;
+
+                // Keep the fixed footer clear of the dashboard sidebar drawer
+                var offsetFooter = function () {
+                    var left = 0;
+                    document.querySelectorAll('.MuiDrawer-paper, .mainDrawer').forEach(function (d) {
+                        var r = d.getBoundingClientRect();
+                        if (r.width > 0 && r.right > left) left = Math.round(r.right);
+                    });
+                    page.style.setProperty('--ua-footer-left', left + 'px');
+                };
+                window.addEventListener('resize', offsetFooter);
+
+                page.addEventListener('pageshow', function () {
+                    offsetFooter();
+                    UserAvatarsConfigurationPage.loadConfiguration(this);
+                    UserAvatarsConfigurationPage.setupUploadDropzone(this);
+                    UserAvatarsConfigurationPage.loadOnlinePacks(this);
+                });
+
+                var form = page.querySelector('#userAvatarsConfigForm');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        UserAvatarsConfigurationPage.saveConfiguration(page);
+                        return false;
+                    });
+                }
+
+                var searchInput = page.querySelector('#adminSearchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', function () {
+                        UserAvatarsConfigurationPage.renderAdminGrid(page);
+                    });
+                }
+
+                var refreshBtn = page.querySelector('#refreshAvatarsBtn');
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.loadAdminAvatars(page);
+                    });
+                }
+
+                var enrichBtn = page.querySelector('#btnEnrichNames');
+                if (enrichBtn) {
+                    enrichBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.enrichAvatarNames(page);
+                    });
+                }
+
+                var dedupBtn = page.querySelector('#btnDeduplicateAvatars');
+                if (dedupBtn) {
+                    dedupBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.deduplicateAvatars(page);
+                    });
+                }
+
+                var selectAllBtn = page.querySelector('#btnSelectAllAvatars');
+                if (selectAllBtn) {
+                    selectAllBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.selectAllAvatars(page);
+                    });
+                }
+
+                var batchDelBtn = page.querySelector('#btnBatchDeleteSelected');
+                if (batchDelBtn) {
+                    batchDelBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.batchDeleteSelected(page);
+                    });
+                }
+
+                var batchMoveBtn = page.querySelector('#btnBatchChangeCategory');
+                if (batchMoveBtn) {
+                    batchMoveBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.batchChangeCategory(page);
+                    });
+                }
+
+                var batchDeselectBtn = page.querySelector('#btnBatchDeselectAll');
+                if (batchDeselectBtn) {
+                    batchDeselectBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.deselectAllAvatars(page);
+                    });
+                }
+
+                var batchCheckbox = page.querySelector('#batchSelectAllCheckbox');
+                if (batchCheckbox) {
+                    batchCheckbox.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        UserAvatarsConfigurationPage.deselectAllAvatars(page);
+                    });
+                }
+
+                var batchToggleLabel = page.querySelector('#batchDeselectToggleLabel');
+                if (batchToggleLabel) {
+                    batchToggleLabel.addEventListener('click', function (e) {
+                        if (e.target !== batchCheckbox) {
+                            UserAvatarsConfigurationPage.deselectAllAvatars(page);
+                        }
+                    });
+                }
+
+                var renameCatBtn = page.querySelector('#btnRenameCategory');
+                if (renameCatBtn) {
+                    renameCatBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.renameCategory(UserAvatarsConfigurationPage.selectedCategory);
+                    });
+                }
+
+                var deleteCatBtn = page.querySelector('#btnDeleteCategory');
+                if (deleteCatBtn) {
+                    deleteCatBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.deleteCategory(UserAvatarsConfigurationPage.selectedCategory);
+                    });
+                }
+
+                var editCloseBtn = page.querySelector('#btnAdminEditClose');
+                if (editCloseBtn) editCloseBtn.addEventListener('click', UserAvatarsConfigurationPage.closeEditModal);
+
+                var editCancelBtn = page.querySelector('#btnAdminEditCancel');
+                if (editCancelBtn) editCancelBtn.addEventListener('click', UserAvatarsConfigurationPage.closeEditModal);
+
+                var editSaveBtn = page.querySelector('#btnAdminEditSave');
+                if (editSaveBtn) {
+                    editSaveBtn.addEventListener('click', function () {
+                        UserAvatarsConfigurationPage.saveEditModal(page);
+                    });
+                }
+
+                // Initial config load if DOM is already active
+                UserAvatarsConfigurationPage.loadConfiguration(page);
+                UserAvatarsConfigurationPage.setupUploadDropzone(page);
+                UserAvatarsConfigurationPage.loadOnlinePacks(page);
+            })();
+        </script>
+
+        <style>
+            /* Dashboard Design Overrides */
+            #UserAvatarsConfigurationPage {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            #UserAvatarsConfigurationPage form {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            #UserAvatarsConfigurationPage [data-role="content"] {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            #UserAvatarsConfigurationPage .content-primary {
+                max-width: 1600px !important;
+                margin: 0 !important;
+                padding: 2em 2em 100px 2em !important;
+                box-sizing: border-box !important;
+                width: 100% !important;
+            }
+
+            @media (min-width: 900px) {
+                #UserAvatarsConfigurationPage .content-primary {
+                    max-width: min(1600px, calc(100vw - 260px)) !important;
+                }
+            }
+
+            /* Title styling and layout */
+            #UserAvatarsConfigurationPage .sectionTitle {
+                font-size: 2rem !important;
+                font-weight: 700 !important;
+                letter-spacing: -0.02em !important;
+                color: #ffffff !important;
+                margin: 0 !important;
+                border-left: none !important;
+                padding-left: 0 !important;
+                line-height: 1.1 !important;
+            }
+
+            /* Tab Navigation Pills */
+            #UserAvatarsConfigurationPage .tabs-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6em;
+                margin-bottom: 2em;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button {
+                background: rgba(255, 255, 255, 0.05) !important;
+                border: 1px solid rgba(255, 255, 255, 0.08) !important;
+                color: #888888 !important;
+                cursor: pointer;
+                transition: all 0.2s ease-in-out !important;
+                padding: 0.6em 1.2em !important;
+                border-radius: 6px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 0.6em !important;
+                font-weight: 500 !important;
+                font-size: 0.95rem !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button svg {
+                opacity: 0.6;
+                transition: opacity 0.2s ease-in-out;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button:hover {
+                background: rgba(255, 255, 255, 0.1) !important;
+                color: #ffffff !important;
+                border-color: rgba(255, 255, 255, 0.15) !important;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button:hover svg {
+                opacity: 1;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button.active {
+                background: #00a4dc !important;
+                color: #ffffff !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+            }
+
+            #UserAvatarsConfigurationPage .jellyfin-tab-button.active svg {
+                opacity: 1;
+            }
+
+            /* Settings Cards (matching MediaBar & Seasonals full-width cards) */
+            #UserAvatarsConfigurationPage .cards-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5em;
+                width: 100%;
+            }
+
+            #UserAvatarsConfigurationPage .config-card {
+                background: rgba(20, 20, 20, 0.45) !important;
+                border: 1px solid rgba(255, 255, 255, 0.05) !important;
+                border-radius: 12px !important;
+                padding: 2em !important;
+                margin-bottom: 0 !important;
+                box-shadow: none !important;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            #UserAvatarsConfigurationPage .config-card-title {
+                font-size: 1.15rem !important;
+                font-weight: 600 !important;
+                color: #ffffff !important;
+                margin-top: 0 !important;
+                margin-bottom: 1.5em !important;
+                padding-bottom: 0.6em !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 0.6em !important;
+            }
+
+            #UserAvatarsConfigurationPage .grid-2 {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5em;
+            }
+
+            /* Highlighting parent setting with card */
+            #UserAvatarsConfigurationPage .highlight-setting-card {
+                background: rgba(0, 164, 220, 0.08) !important;
+                border-left: 4px solid #00a4dc !important;
+                margin-left: -2em !important;
+                margin-right: -2em !important;
+                padding: 0.8em 2em 0.6em calc(2em - 4px) !important;
+                margin-bottom: 1.5em !important;
+                border-top: none !important;
+                border-right: none !important;
+                border-bottom: none !important;
+                border-radius: 0 !important;
+            }
+
+            #UserAvatarsConfigurationPage .highlight-setting-card .checkboxContainer {
+                margin-bottom: 0 !important;
+                padding-bottom: 0 !important;
+            }
+
+            #UserAvatarsConfigurationPage .highlight-setting-label {
+                font-weight: 600 !important;
+                color: #ffffff !important;
+            }
+
+            /* Custom Checkbox Alignment */
+            #UserAvatarsConfigurationPage .checkboxContainer input {
+                opacity: 0 !important;
+                position: absolute !important;
+                width: 0px !important;
+                height: 0px !important;
+                margin: 0px !important;
+                padding: 0px !important;
+                border: none !important;
+                pointer-events: none !important;
+            }
+
+            #UserAvatarsConfigurationPage .checkboxContainer label,
+            #UserAvatarsConfigurationPage .checkboxContainer .emby-checkbox-label {
+                position: relative !important;
+                padding-left: 35px !important;
+                cursor: pointer !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                min-height: 22px !important;
+                margin-bottom: 0px !important;
+                padding-bottom: 0px !important;
+            }
+
+            #UserAvatarsConfigurationPage .checkboxContainer .checkboxOutline {
+                position: absolute !important;
+                left: 0 !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                margin: 0 !important;
+            }
+
+            #UserAvatarsConfigurationPage .checkboxContainer span {
+                font-weight: 500;
+                color: #e5e5e5;
+            }
+
+            #UserAvatarsConfigurationPage .checkboxContainer .fieldDescription,
+            #UserAvatarsConfigurationPage .checkboxContainer-withDescription .fieldDescription,
+            #UserAvatarsConfigurationPage .highlight-setting-card .checkboxContainer .fieldDescription,
+            #UserAvatarsConfigurationPage .highlight-setting-card .checkboxContainer-withDescription .fieldDescription {
+                margin-left: 35px !important;
+                margin-top: 1px !important;
+                color: rgba(255, 255, 255, 0.6);
+                font-size: 0.85rem;
+            }
+
+            /* Dropzone upload area */
+            #UserAvatarsConfigurationPage .seasonal-dropzone {
+                border: 2px dashed rgba(255, 255, 255, 0.15) !important;
+                background: rgba(0, 0, 0, 0.2) !important;
+                border-radius: 12px !important;
+                transition: all 0.25s ease !important;
+            }
+
+            #UserAvatarsConfigurationPage .seasonal-dropzone:hover,
+            #UserAvatarsConfigurationPage .seasonal-dropzone.dragover {
+                border-color: #00a4dc !important;
+                background: rgba(0, 164, 220, 0.08) !important;
+                box-shadow: 0 4px 20px rgba(0, 164, 220, 0.15) !important;
+            }
+
+            /* Avatar Management Header & Toolbar */
+            #UserAvatarsConfigurationPage .management-header-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 0.8em;
+                margin-bottom: 0.6em;
+                padding-bottom: 0.5em;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            #UserAvatarsConfigurationPage .management-header-title {
+                font-size: 1.15rem !important;
+                font-weight: 600 !important;
+                color: #ffffff !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 0.6em !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-bottom: none !important;
+            }
+
+            #UserAvatarsConfigurationPage .management-toolbar {
+                display: flex !important;
+                align-items: center !important;
+                gap: 0.6em !important;
+                flex-wrap: wrap !important;
+            }
+
+            #UserAvatarsConfigurationPage .management-toolbar-buttons {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 0.6em !important;
+                flex-wrap: wrap !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                flex-shrink: 0 !important;
+                min-height: 34px !important;
+            }
+
+            #UserAvatarsConfigurationPage .management-toolbar-search {
+                display: inline-flex !important;
+                align-items: center !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: 34px !important;
+                flex: 0 1 auto !important;
+            }
+
+            #UserAvatarsConfigurationPage .management-toolbar-buttons button {
+                height: 34px !important;
+                min-height: 34px !important;
+                max-height: 34px !important;
+                line-height: 32px !important;
+                padding: 0 1.1em !important;
+                margin: 0 !important;
+                border-radius: 20px !important;
+                font-size: 0.85rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                box-sizing: border-box !important;
+                box-shadow: none !important;
+                vertical-align: middle !important;
+                align-self: center !important;
+            }
+
+            #UserAvatarsConfigurationPage .btn-category-action,
+            #UserAvatarsConfigurationPage #adminBatchActionBar button,
+            #UserAvatarsConfigurationPage #btnAdminEditCancel,
+            #UserAvatarsConfigurationPage #btnAdminEditSave {
+                border-radius: 20px !important;
+            }
+
+            #UserAvatarsConfigurationPage input#adminSearchInput,
+            #UserAvatarsConfigurationPage #adminSearchInput,
+            #adminSearchInput {
+                height: 34px !important;
+                min-height: 34px !important;
+                max-height: 34px !important;
+                line-height: 32px !important;
+                padding: 0 14px !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                margin: 0 !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                border-radius: 20px !important;
+                background-color: rgba(20, 20, 20, 0.75) !important;
+                color: #ffffff !important;
+                box-sizing: border-box !important;
+                vertical-align: middle !important;
+                align-self: center !important;
+                font-size: 0.85rem !important;
+                display: inline-block !important;
+            }
+
+            @media (max-width: 768px) {
+                #UserAvatarsConfigurationPage .management-header-row {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                    gap: 0.8em !important;
+                }
+
+                #UserAvatarsConfigurationPage .management-toolbar {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                    width: 100% !important;
+                    gap: 0.6em !important;
+                }
+
+                #UserAvatarsConfigurationPage .management-toolbar-buttons {
+                    flex-direction: column !important;
+                    width: 100% !important;
+                    gap: 0.5em !important;
+                }
+
+                #UserAvatarsConfigurationPage .management-toolbar-buttons button {
+                    width: 100% !important;
+                    justify-content: center !important;
+                    margin: 0 !important;
+                }
+
+                #UserAvatarsConfigurationPage .management-toolbar-search {
+                    width: 100% !important;
+                }
+
+                #UserAvatarsConfigurationPage #adminSearchInput {
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    box-sizing: border-box !important;
+                }
+            }
+
+            /* Admin Avatars Grid */
+            #UserAvatarsConfigurationPage .avatars-admin-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 16px;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-item {
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 10px;
+                padding: 12px 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                transition: all 0.2s ease;
+                position: relative;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-item:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.18);
+                transform: translateY(-2px);
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-item.selected {
+                background: rgba(0, 164, 220, 0.14) !important;
+                border-color: #00a4dc !important;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-checkbox {
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                width: 17px;
+                height: 17px;
+                cursor: pointer;
+                accent-color: #00a4dc;
+                z-index: 2;
+                margin: 0;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-thumb-img {
+                width: 72px;
+                height: 72px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 8px;
+                background: #181818;
+                border: 2px solid rgba(255, 255, 255, 0.1);
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-name {
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: #ffffff;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                margin-bottom: 2px;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-cat {
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.5);
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                margin-bottom: 8px;
+            }
+
+            #UserAvatarsConfigurationPage .avatar-card-actions {
+                display: flex;
+                gap: 5px;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            #UserAvatarsConfigurationPage .btn-avatar-edit {
+                background: rgba(255, 255, 255, 0.08) !important;
+                border: 1px solid rgba(255, 255, 255, 0.18) !important;
+                color: #ffffff !important;
+                border-radius: 16px !important;
+                padding: 4px 10px !important;
+                font-size: 0.75rem !important;
+                font-weight: 500 !important;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                transition: all 0.2s ease;
+                outline: none;
+            }
+
+            #UserAvatarsConfigurationPage .btn-avatar-edit:hover {
+                background: rgba(0, 164, 220, 0.2) !important;
+                border-color: #00a4dc !important;
+                color: #00a4dc !important;
+            }
+
+            #UserAvatarsConfigurationPage .btn-avatar-delete {
+                background: rgba(244, 67, 54, 0.18) !important;
+                border: 1px solid rgba(244, 67, 54, 0.35) !important;
+                color: #ff6b6b !important;
+                border-radius: 16px !important;
+                padding: 4px 10px !important;
+                font-size: 0.75rem !important;
+                font-weight: 500 !important;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                transition: all 0.2s ease;
+                outline: none;
+            }
+
+            #UserAvatarsConfigurationPage .btn-avatar-delete:hover {
+                background: rgba(244, 67, 54, 0.35) !important;
+                color: #ffffff !important;
+                border-color: #f44336 !important;
+            }
+
+            /* Category Pills */
+            #UserAvatarsConfigurationPage .category-pills-bar {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            #UserAvatarsConfigurationPage .category-pill-btn {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 20px;
+                color: rgba(255, 255, 255, 0.75);
+                padding: 4px 14px;
+                font-size: 0.82rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                transition: all 0.2s ease;
+            }
+
+            #UserAvatarsConfigurationPage .category-pill-btn:hover {
+                background: rgba(255, 255, 255, 0.12);
+                color: #ffffff;
+            }
+
+            #UserAvatarsConfigurationPage .category-pill-btn.active {
+                background: #00a4dc;
+                border-color: #00a4dc;
+                color: #ffffff;
+                font-weight: 600;
+            }
+
+            #UserAvatarsConfigurationPage .pill-count {
+                opacity: 0.7;
+                font-size: 0.75rem;
+            }
+
+            /* Online Packs Cards */
+            #UserAvatarsConfigurationPage .packs-cards-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 18px;
+                margin-top: 1em;
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-card {
+                background: rgba(0, 0, 0, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 12px;
+                padding: 1.4em;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                transition: all 0.2s ease;
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-card:hover {
+                background: rgba(255, 255, 255, 0.03);
+                border-color: rgba(255, 255, 255, 0.16);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-title {
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: #ffffff;
+                margin: 0 0 0.4em 0;
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-desc {
+                font-size: 0.88rem;
+                color: rgba(255, 255, 255, 0.65);
+                line-height: 1.4;
+                margin: 0 0 0.8em 0;
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-meta {
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 1em;
+            }
+
+            #UserAvatarsConfigurationPage .pack-item-action {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+            }
+
+            #UserAvatarsConfigurationPage .pack-installed-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: #4caf50;
+                font-size: 0.88rem;
+                font-weight: 600;
+                padding: 6px 12px;
+                background: rgba(76, 175, 80, 0.1);
+                border-radius: 6px;
+                border: 1px solid rgba(76, 175, 80, 0.25);
+            }
+
+            #UserAvatarsConfigurationPage .btn-pack-install {
+                background: #00a4dc !important;
+                color: #ffffff !important;
+                border: none !important;
+                border-radius: 6px !important;
+                padding: 0.6em 1.2em !important;
+                font-size: 0.9rem !important;
+                font-weight: 500 !important;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: all 0.2s ease;
+                outline: none;
+            }
+
+            #UserAvatarsConfigurationPage .btn-pack-install:hover {
+                filter: brightness(1.15);
+            }
+
+            /* STICKY FOOTER (1:1 Studio Hubs Match) */
+            #UserAvatarsConfigurationPage .form-actions-sticky {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: var(--ua-footer-left, 0px) !important;
+                right: 0 !important;
+                background: rgba(20, 20, 20, 0.95) !important;
+                backdrop-filter: blur(12px) !important;
+                -webkit-backdrop-filter: blur(12px) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+                padding: 1.2em 2em !important;
+                box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5) !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                z-index: 999;
+            }
+
+            @media (max-width: 899px) {
+                #UserAvatarsConfigurationPage .form-actions-sticky {
+                    padding: 0.8em 1em !important;
+                }
+
+                #UserAvatarsConfigurationPage .sticky-footer-content {
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    gap: 0.8em !important;
+                    justify-content: center !important;
+                }
+
+                #UserAvatarsConfigurationPage .refresh-notice-icon {
+                    flex-direction: row-reverse !important;
+                    justify-content: center !important;
+                    width: 100% !important;
+                    gap: 0.5em !important;
+                }
+
+                #UserAvatarsConfigurationPage .sticky-buttons {
+                    width: 100% !important;
+                    display: flex !important;
+                    gap: 0.8em !important;
+                }
+
+                #UserAvatarsConfigurationPage .sticky-buttons button {
+                    flex: 1 1 50% !important;
+                    width: 50% !important;
+                }
+            }
+
+            #UserAvatarsConfigurationPage .sticky-footer-content {
+                width: 100%;
+                max-width: min(1700px, calc(100vw - 100px)) !important;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end !important;
+                flex-wrap: wrap;
+                gap: 2em !important;
+            }
+
+            #UserAvatarsConfigurationPage .refresh-notice-icon {
+                display: flex;
+                align-items: center;
+                gap: 0.5em;
+                color: #ff9800;
+                font-weight: 500;
+                font-size: 0.95rem;
+            }
+
+            #UserAvatarsConfigurationPage .refresh-notice-icon i {
+                font-size: 1.2rem;
+            }
+
+            #UserAvatarsConfigurationPage .sticky-buttons {
+                display: flex;
+                gap: 1em;
+            }
+
+            #UserAvatarsConfigurationPage .sticky-buttons button {
+                margin: 0 !important;
+                min-width: 120px;
+                border-radius: 6px !important;
+                font-weight: 500 !important;
+                box-shadow: none !important;
+                transition: all 0.2s !important;
+            }
+
+            #UserAvatarsConfigurationPage .sticky-buttons button.button-submit:hover {
+                filter: brightness(1.15) !important;
+            }
+
+            #UserAvatarsConfigurationPage .sticky-buttons button.button-submit,
+            #UserAvatarsConfigurationPage .sticky-buttons button.button-submit span {
+                color: #ffffff !important;
+            }
+
+            /* Inputs & Selection Elements Styling (excluding header search input) */
+            #UserAvatarsConfigurationPage input:not(#adminSearchInput).emby-input,
+            #UserAvatarsConfigurationPage input:not(#adminSearchInput)[is="emby-input"],
+            #UserAvatarsConfigurationPage select.emby-select,
+            #UserAvatarsConfigurationPage select[is="emby-select"],
+            #UserAvatarsConfigurationPage input:not(#adminSearchInput)[type="text"],
+            #UserAvatarsConfigurationPage select {
+                background-color: rgba(20, 20, 20, 0.75) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-radius: 8px !important;
+                color: #ffffff !important;
+                padding: 0.6em 1em !important;
+                transition: all 0.2s ease !important;
+            }
+
+            #UserAvatarsConfigurationPage input:focus,
+            #UserAvatarsConfigurationPage select:focus {
+                border-color: #00a4dc !important;
+                outline: none !important;
+            }
+
+            /* Final Explicit Override for Installed Avatars Toolbar Search */
+            #UserAvatarsConfigurationPage input#adminSearchInput,
+            #UserAvatarsConfigurationPage #adminSearchInput,
+            #adminSearchInput {
+                height: 34px !important;
+                min-height: 34px !important;
+                max-height: 34px !important;
+                line-height: 32px !important;
+                padding: 0 14px !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                margin: 0 !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                border-radius: 20px !important;
+                background-color: rgba(20, 20, 20, 0.75) !important;
+                color: #ffffff !important;
+                font-size: 0.85rem !important;
+                box-sizing: border-box !important;
+                vertical-align: middle !important;
+                align-self: center !important;
+                display: inline-block !important;
+            }
+        </style>
+    </div>
+</body>
+
+</html>
