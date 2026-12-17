@@ -12,9 +12,9 @@
         "version": "1.0.0.0",
         "changelog": "Initial Release of Jellyfin User Avatars Plugin",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "",
-        "checksum": "",
-        "timestamp": ""
+        "sourceUrl": "https://github.com/CodeDevMLH/jellyfin-plugin-user-avatars/releases/download/v1.0.0.0/Jellyfin.Plugin.UserAvatars_v1.0.0.0.zip",
+        "checksum": "ab23bb9b43bbdac30d1d8577f8bc32ad",
+        "timestamp": "2026-12-17T01:09:59Z"
       }
     ]
   }
