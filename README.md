@@ -4,7 +4,7 @@
 
 This plugin is inspired by [cedev-1/Jellyfin-Plugin-GetAvatar](https://github.com/cedev-1/Jellyfin-Plugin-GetAvatar).
 
-![logo](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-user-avatars-enhanced/main/logo.png)
+![logo](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-user-avatars/refs/heads/main/logo.png)
 
 <p align="center">
   <a href="https://jellyfin.org"><img src="https://img.shields.io/badge/Jellyfin-10.11.x%20%7C%2012.x-00a4dc?logo=jellyfin&logoColor=white" alt="Jellyfin" /></a>
@@ -46,6 +46,11 @@ This plugin is inspired by [cedev-1/Jellyfin-Plugin-GetAvatar](https://github.co
 
 Administrators gain full control through a dashboard with 1-click community avatar pack downloads, automatic character name resolution, duplicate detection, and role-based upload security.
 
+| **Avatar Selector Modal (Desktop)** | **Avatar Selector Modal (Mobile)** |
+|:---:|:---:|
+| ![Avatar Selector Modal Desktop](https://github.com/user-attachments/assets/a209d0ce-c5b6-4ced-834f-4a0df5d71622) | ![Choose Avatar Modal Mobile](https://github.com/user-attachments/assets/9d9943b8-7720-46b2-9b95-202e9a3ec147) |
+
+
 ## Features
 
 - **Profile Modal**: Integrates a "Choose Avatar" button into the standard Jellyfin user profile page.
@@ -81,7 +86,7 @@ This plugin is based on Jellyfin Version `10.11.x`
 
 5. Click **Save**.
 6. Go to the **Catalog** tab.
-7. Find **User Avatars** (Under **Other**) and install it.
+7. Find **User Avatars** (Under **User Management**) and install it.
 8. **Restart your Jellyfin server.**
 9. **Refresh your browser** (`Ctrl+F5`) to load the new interface elements.
 
@@ -248,7 +253,6 @@ To cleanly uninstall the plugin and ensure all injected scripts (Direct Injectio
 - **[cedev-1 / Jellyfin-Plugin-GetAvatar](https://github.com/cedev-1/Jellyfin-Plugin-GetAvatar)** – The foundational concept for selecting avatars within Jellyfin.
 - **[BobHasNoSoul / jellyfin-avatars](https://github.com/BobHasNoSoul/jellyfin-avatars)** – Original avatar collection, asset extraction, and community inspiration.
 - **[IAmParadox27 / jellyfin-plugin-file-transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation)** – Optional runtime `index.html` transformation for read-only Docker setups.
-- **The Jellyfin Community** – For providing feedback, testing, and continuous support.
 
 ## Contributing
 
